@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TBS - The Best Survival | Minecraft Server</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a9fff;
+            --secondary-color: #00d4ff;
+            --background-color: #0c0c0c;
+            --surface-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+            --accent-color: #ff3e3e;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Rajdhani', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(12, 12, 12, 0.7), rgba(12, 12, 12, 0.7)), url('https://images.unsplash.com/photo-1606145770541-e1b80b4717c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--heading-color);
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 0 0 15px rgba(26, 159, 255, 0.7);
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin: 10px 0 30px;
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cta-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--heading-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 15px auto 0;
+        }
+
+        /* Info Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .info-card {
+            background-color: var(--surface-color);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(26, 159, 255, 0.2);
+        }
+
+        .info-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Server Status */
+        .server-status {
+            background-color: var(--surface-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #4caf50; /* Green for online */
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        .ip-address {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            background-color: #222;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* Rules Section */
+        .rules-list {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .rules-list li {
+            background-color: var(--surface-color);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent-color);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        .rules-list li::before {
+            content: counter(rule-counter);
+            counter-increment: rule-counter;
+            background-color: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            min-width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+        }
+        .rules-list {
+            counter-reset: rule-counter;
+        }
+        
+        /* Staff Section */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .staff-member {
+            background-color: var(--surface-color);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+        .staff-member:hover {
+            transform: scale(1.05);
+        }
+        .staff-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .staff-member h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--heading-color);
+            margin: 0;
+        }
+        .staff-member .role {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--surface-color);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+        .footer-content p {
+            margin: 5px 0;
+        }
+        .social-links a {
+            margin: 0 15px;
+            color: var(--text-color);
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="container">
+                <a href="#" class="logo">TBS</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#status">Status</a></li>
+                    <li><a href="#rules">Rules</a></li>
+                    <li><a href="#staff">Staff</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>TBS</h1>
+                <p class="tagline">The Best Survival Experience</p>
+                <a href="#about" class="cta-button">Join Our World</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">About TBS</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Custom World</h3>
+                        <p>Explore a meticulously crafted world with unique biomes, hidden dungeons, and breathtaking landscapes. No two journeys are the same.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Tight-Knit Community</h3>
+                        <p>We pride ourselves on a friendly and welcoming community. Whether you're a builder or an adventurer, you'll find your place here.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Enhanced Gameplay</h3>
+                        <p>We use quality-of-life plugins to enhance vanilla survival without cluttering the experience. Enjoy a seamless, balanced, and fun game.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="status">
+            <div class="container">
+                <h2 class="section-title">Server Status</h2>
+                <div class="server-status">
+                    <h3><span class="status-indicator"></span>Server is Online</h3>
+                    <p>Players Online: <span id="player-count">42 / 100</span></p>
+                    <div class="ip-address">play.tbsmc.net</div>
+                    <p style="margin-top: 15px;">Copy the IP above to join!</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="rules">
+            <div class="container">
+                <h2 class="section-title">Server Rules</h2>
+                <ul class="rules-list">
+                    <li>No cheating, x-raying, or using hacked clients.</li>
+                    <li>Respect all players and staff. No harassment or hate speech.</li>
+                    <li>Do not grief or steal from other players' builds.</li>
+                    <li>Keep chat clean. No excessive spamming or advertising.</li>
+                    <li>Use common sense. If you think you shouldn't do it, don't.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="staff">
+            <div class="container">
+                <h2 class="section-title">Meet Our Staff</h2>
+                <div class="staff-grid">
+                    <div class="staff-member">
+                        <img src="https://i.pravatar.cc/150?u=admin" alt="Admin Head">
+                        <h4>AdminSteve</h4>
+                        <p class="role">Owner</p>
+                    </div>
+                    <div class="staff-member">
+                        <img src="https://i.pravatar.cc/150?u=mod" alt="Mod Head">
+                        <h4>ModCreeper</h4>
+                        <p class="role">Head Admin</p>
+                    </div>
+                    <div class="staff-member">
+                        <img src="https://i.pravatar.cc/150?u=builder" alt="Builder Head">
+                        <h4>BuilderBob</h4>
+                        <p class="role">Moderator</p>
+                    </div>
+                    <div class="staff-member">
+                        <img src="https://i.pravatar.cc/150?u=helper" alt="Helper Head">
+                        <h4>HelperHerobrine</h4>
+                        <p class="role">Helper</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>Join our Discord for the latest news and community chat!</p>
+            <div class="social-links">
+                <!-- Replace # with your actual links -->
+                <a href="#">Discord</a>
+                <a href="#">Twitter</a>
+                <a href="#">YouTube</a>
+            </div>
+            <p style="margin-top: 30px;">&copy; 2026 TBS Minecraft Server. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
